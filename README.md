@@ -1,6 +1,6 @@
 # k-event-drain
 
-K1099 · 关闭前排空 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1099 · 关闭前排空 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 关闭前排空状态机，在进入排空态后拒绝新入队，并按截止配额排空在途事件判断是否完全清空。
 
@@ -11,7 +11,7 @@ K1099 · 关闭前排空 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import event_drain;`：
 
 ```sh
-k add kense-labs/k-event-drain --version "^0.1.0"
+k add kense-labs/k-event-drain --version "^0.1.1"
 k lock
 k audit
 ```
