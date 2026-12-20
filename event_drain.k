@@ -1,7 +1,7 @@
 namespace event_drain;
 
 import std;
-import .internal.core;
+import .internal.event_drain_core;
 
 struct DrainState {
     draining:      bool = false,
@@ -23,7 +23,7 @@ fn drain_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn drain_until(d: DrainState&, max_steps: i64) -> DrainReport {
-    if !core::steps_ok(max_steps) || d.pending < 0 {
+    if !event_drain_core::steps_ok(max_steps) || d.pending < 0 {
         return DrainReport { ok: false, rc: 1, drained: 0, remaining: d.pending };
     }
     d.draining = true;

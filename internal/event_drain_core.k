@@ -1,4 +1,4 @@
-namespace core;
+namespace event_drain_core;
 
 import std;
 
