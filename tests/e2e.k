@@ -10,5 +10,7 @@ fn main() {
     let part = event_drain::drain_until(d2, 2);
     assert(!part.ok && part.rc == 2 && part.drained == 2 && part.remaining == 3);
     assert(event_drain::drain_diagnostic(part.rc) == "drain deadline reached with pending events remaining");
+    let e1 = event_drain::drain_until(d, 0);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
