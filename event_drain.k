@@ -16,13 +16,13 @@ struct DrainReport {
     remaining: i64  = 0,
 }
 
-fn drain_diagnostic(rc: i64) -> const u8[:] {
+inline fn drain_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid drain step budget"; }
     return "drain deadline reached with pending events remaining";
 }
 
-fn drain_until(d: DrainState&, max_steps: i64) -> DrainReport {
+inline fn drain_until(d: DrainState&, max_steps: i64) -> DrainReport {
     if !event_drain_core::steps_ok(max_steps) || d.pending < 0 {
         return DrainReport { ok: false, rc: 1, drained: 0, remaining: d.pending };
     }

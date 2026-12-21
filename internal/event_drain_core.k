@@ -2,6 +2,6 @@ namespace event_drain_core;
 
 import std;
 
-fn steps_ok(max_steps: i64) -> bool {
+inline fn steps_ok(max_steps: i64) -> bool {
     return max_steps > 0;
 }
